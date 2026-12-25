@@ -1,0 +1,24 @@
+# Values for the upstream chart must be nested under the dependency name.
+grafana:
+  # Schedule only on nodes tainted purpose=monitoring:NoSchedule
+  # and labelled purpose=monitoring.
+  tolerations:
+    - key: purpose
+      operator: Equal
+      value: monitoring
+      effect: NoSchedule
+  nodeSelector:
+    purpose: monitoring
+
+  persistence:
+    enabled: true
+    size: 10Gi
+
+  # The volume is ReadWriteOnce, so stop the old pod before starting a new one.
+  deploymentStrategy:
+    type: Recreate
+
+  # Create this Secret by hand (keys: admin-user, admin-password); never commit it.
+  # Without it the chart generates a new random password on every Argo CD render.
+  admin:
+    existingSecret: grafana-admin

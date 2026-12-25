@@ -1,0 +1,9 @@
+apiVersion: v2
+name: grafana
+description: Grafana, deployed by Argo CD from the upstream community chart
+type: application
+version: 0.1.0
+dependencies:
+  - name: grafana
+    version: 15.6.0
+    repository: https://grafana-community.github.io/helm-charts
