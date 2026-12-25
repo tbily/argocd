@@ -31,6 +31,9 @@ grafana:
     annotations:
       traefik.ingress.kubernetes.io/router.entrypoints: websecure
       traefik.ingress.kubernetes.io/router.tls: "true"
+      # Traefik runs as a NodePort and never reports an address, which would keep
+      # the Argo CD app in Progressing forever.
+      argocd.argoproj.io/ignore-healthcheck: "true"
     hosts:
       - grafana.tomb.local
 
