@@ -18,7 +18,22 @@ grafana:
   deploymentStrategy:
     type: Recreate
 
-  # Create this Secret by hand (keys: admin-user, admin-password); never commit it.
+  # Create this Secret by hand (keys: admin-username, admin-password); never commit it.
   # Without it the chart generates a new random password on every Argo CD render.
   admin:
     existingSecret: grafana-admin
+    userKey: admin-username
+
+  # TLS uses Traefik's default *.tomb.local certificate, so no tls: section is needed.
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+    annotations:
+      traefik.ingress.kubernetes.io/router.entrypoints: websecure
+      traefik.ingress.kubernetes.io/router.tls: "true"
+    hosts:
+      - grafana.tomb.local
+
+  grafana.ini:
+    server:
+      root_url: https://grafana.tomb.local
