@@ -22,7 +22,7 @@ grafana:
   # Without it the chart generates a new random password on every Argo CD render.
   admin:
     existingSecret: grafana-admin
-    userKey: admin-username
+    userKey: admin-user
 
   # TLS uses Traefik's default *.tomb.local certificate, so no tls: section is needed.
   ingress:
